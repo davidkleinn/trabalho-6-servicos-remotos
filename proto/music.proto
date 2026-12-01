@@ -1,0 +1,18 @@
+syntax = "proto3";
+package music;
+
+service MusicService {
+  rpc List (EntityRequest) returns (JsonResponse);
+  rpc Get (IdRequest) returns (JsonResponse);
+  rpc Create (JsonRequest) returns (JsonResponse);
+  rpc Update (UpdateRequest) returns (JsonResponse);
+  rpc Delete (IdRequest) returns (JsonResponse);
+  rpc PlaylistsByUser (IdRequest) returns (JsonResponse);
+  rpc SongsByPlaylist (IdRequest) returns (JsonResponse);
+  rpc PlaylistsBySong (IdRequest) returns (JsonResponse);
+}
+message EntityRequest { string entity = 1; }
+message IdRequest { string entity = 1; string id = 2; }
+message JsonRequest { string entity = 1; string json = 2; }
+message UpdateRequest { string entity = 1; string id = 2; string json = 3; }
+message JsonResponse { string json = 1; }
